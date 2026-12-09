@@ -23,7 +23,13 @@
     "AudioTrack"
   ],
   "github": "https://github.com/FineDust-Works/SoundFunnel",
-  "links": [],
+  "links": [
+    {
+      "label": "최신 릴리즈",
+      "url": "https://github.com/FineDust-Works/SoundFunnel/releases/latest",
+      "primary": true
+    }
+  ],
   "overview": {
     "concept": "소리가 발생하는 PC와 소리를 듣는 출력 장치를 분리합니다. 휴대폰에 연결한 이어폰으로 PC 소리를 전달해 기기 사이에서 연결을 바꾸는 과정을 줄입니다.",
     "motivation": "PC와 휴대폰을 함께 사용할 때마다 이어폰 연결이나 출력 장치를 바꾸는 번거로움에서 출발합니다.",
