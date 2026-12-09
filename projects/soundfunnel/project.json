@@ -5,10 +5,10 @@
   "fullName": "SoundFunnel",
   "category": "software",
   "status": "prototype",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "updated": "2026-12-10",
-  "tagline": "PC 소리와 휴대폰 음악을 하나의 이어폰으로",
-  "summary": "Windows PC의 소리를 같은 LAN의 Android 휴대폰으로 전송합니다. 에어팟을 휴대폰에 연결한 채 휴대폰 음악과 PC 소리를 함께 듣고, PC 소리의 음량만 따로 조절합니다.",
+  "tagline": "여러 기기의 소리를 한곳으로",
+  "summary": "기기 사이를 오가지 않고 한 출력에서 소리를 듣기 위한 앱입니다. 현재 시제품은 같은 LAN의 Windows PC 소리를 Android 수신 기기로 전달하고, PC 소리의 음량과 음소거를 따로 조절합니다.",
   "tags": [
     "Windows",
     "Android",
@@ -26,8 +26,8 @@
   "github": "https://github.com/FineDust-Works/SoundFunnel",
   "links": [],
   "overview": {
-    "concept": "SoundFunnel은 Windows 송신기와 Android 수신기로 구성합니다. PC 앱의 재생 소리를 캡처해 휴대폰으로 보내고, 휴대폰의 오디오 출력에서 음악 앱과 함께 재생합니다.",
-    "motivation": "이어폰을 PC와 휴대폰 사이에서 전환하는 대신 휴대폰에 연결한 상태로 두 기기의 소리를 듣는 흐름을 목표로 합니다.",
+    "concept": "SoundFunnel은 여러 기기의 소리를 한곳으로 모으는 흐름을 목표로 합니다. 현재 구현은 Windows 송신기가 PC 앱의 소리를 캡처해 Android 수신 기기로 보내고, 수신 기기에 연결한 이어폰 등으로 출력합니다.",
+    "motivation": "소리를 듣기 위해 기기마다 이어폰 연결이나 출력 장치를 바꾸는 번거로움을 줄이고자 합니다. 소리가 발생하는 기기와 소리를 듣는 곳을 분리해 한 출력에서 듣도록 합니다.",
     "highlights": [
       "QR 코드로 PC 등록과 즉시 연결",
       "PC 소리만 조절하는 음량과 음소거",
@@ -37,11 +37,11 @@
   },
   "features": [
     {
-      "title": "PC 소리와 휴대폰 음악 동시 재생",
-      "summary": "PC 소리를 휴대폰에서 재생하며 PC 음량과 음소거를 별도로 제공합니다.",
-      "how": "Windows 프로세스 루프백으로 캡처한 PCM을 TCP로 보내고 Android AudioTrack으로 재생합니다. 음악 앱의 오디오 포커스를 요청하지 않습니다.",
-      "useCase": "휴대폰 음악을 들으며 PC 영상과 알림을 함께 듣는 환경",
-      "edge": "수신 앱의 음량 조절은 PC 소리에만 적용합니다. 동시 재생 결과는 음악 앱과 기기 정책에 따라 달라질 수 있어 실기기에서 확인합니다."
+      "title": "PC 소리를 한 출력으로",
+      "summary": "Windows PC 소리를 Android 수신 기기로 전달하고 PC 음량과 음소거를 별도로 제공합니다.",
+      "how": "Windows 프로세스 루프백으로 캡처한 PCM을 TCP로 보내고 Android AudioTrack으로 재생합니다. 수신 기기의 다른 앱도 함께 재생할 수 있도록 오디오 포커스를 요청하지 않습니다.",
+      "useCase": "기기 연결을 바꾸지 않고 PC 소리를 수신 기기에 연결된 이어폰으로 듣는 환경",
+      "edge": "PC 소리만 독립적으로 조절합니다. 다른 앱과의 동시 재생은 기기와 앱 정책에 따라 달라질 수 있어 실기기에서 확인합니다."
     },
     {
       "title": "QR 연결과 자동 PC 검색",
@@ -174,6 +174,25 @@
   "changelog": {
     "releases": [
       {
+        "version": "0.7.1",
+        "date": "2026-12-10",
+        "title": "Wave Funnel 브랜드 적용",
+        "changes": [
+          {
+            "type": "changed",
+            "text": "앱·송신기·알림 아이콘과 로고를 주황색 Wave Funnel로 통일"
+          },
+          {
+            "type": "added",
+            "text": "프로젝트 대표 이미지"
+          },
+          {
+            "type": "changed",
+            "text": "여러 기기의 소리를 한곳으로 모으는 제품 소개로 정리"
+          }
+        ]
+      },
+      {
         "version": "0.7.0",
         "date": "2026-12-10",
         "title": "PC 자동 검색",
@@ -206,9 +225,13 @@
         },
         {
           "heading": "실기기 확인",
-          "body": "음악 앱과 동시 재생, Bluetooth 지연, 통화·알람 및 제조사 절전 동작은 실제 기기에서 확인합니다. 이어폰이 해제되면 휴대폰 스피커로 소리가 나올 수 있습니다."
+          "body": "다른 앱과 동시 재생, Bluetooth 지연, 통화·알람 및 제조사 절전 동작은 실제 기기에서 확인합니다. 이어폰이 해제되면 휴대폰 스피커로 소리가 나올 수 있습니다."
         }
       ]
     }
-  ]
+  ],
+  "cover": {
+    "src": "media/cover.png",
+    "alt": "SoundFunnel — 주황색 파형 깔때기 로고와 모든 소리를 한곳으로 모으는 메시지"
+  }
 }
