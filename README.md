@@ -41,7 +41,8 @@ http://localhost:8417/projects/?id=fdpt&content=local
 | `tags`, `stack` |  | 문자열 배열 |
 | `cover` |  | `{ "src", "alt" }` 대표 이미지 |
 | `links` |  | `[{ "label", "url", "primary"? }]` — `primary`는 하나만 |
-| `github` |  | GitHub 저장소 URL. 입력한 프로젝트만 상세 페이지 상단에 GitHub 버튼 표시 |
+| `github` |  | 공개 GitHub 저장소 URL. 비공개이거나 공개 여부를 확인할 수 없으면 생략 |
+| `githubVisibility` |  | 공개 확인 시에만 `"public"`. `github` URL과 함께 있을 때 GitHub 버튼 표시. 생략·`"private"` 등 다른 값이면 숨김 |
 | `overview` |  | `concept`, `motivation`, `highlights[]` |
 | `features` |  | `[{ title, summary, media?, how?, useCase?, edge? }]`. 현재 사용할 수 있는 기능만 작성 |
 | `architecture` |  | `intro`, `stack[]`, `diagram?`, `flow[]`, `decisions[]`, `algorithms[]` |
@@ -52,6 +53,12 @@ http://localhost:8417/projects/?id=fdpt&content=local
 선택 항목은 값이 없으면 필드 자체를 생략하는 것을 기본으로 합니다. 문자열은 빈 문자열(`""`), 배열은 빈 배열(`[]`)로 둘 수도 있지만 타입을 바꾸지 않습니다. `null`, 공백뿐인 문자열, 내용 없는 객체를 자리 채우기로 넣지 않습니다. Overview는 기본 정보와 함께 표시되며, 나머지는 내용이 있는 탭만 아래의 공통 순서로 표시합니다. 비어 있는 기본·추가 탭은 숨깁니다. “준비 중”, “추후 작성”으로 빈 칸을 채우지 않습니다.
 
 `fullName`은 `name`을 풀어 쓴 이름이 있을 때만 입력합니다. 이름과 긴 이름의 앞뒤 공백을 제외한 값이 같거나, 긴 이름이 공백뿐이면 긴 이름 줄을 숨깁니다. 예를 들어 `name`과 `fullName`에 모두 `SoundFunnel`을 넣어도 화면에는 이름이 한 번만 표시됩니다.
+
+### GitHub 저장소 공개 여부
+
+로그인하지 않은 방문자가 열 수 있는 공개 저장소만 `github`에 입력하고 `githubVisibility: "public"`을 함께 지정합니다. 비공개 저장소는 URL을 생략하며, 공개 여부를 확인하지 못한 경우에도 버튼을 만들지 않습니다. 저장소가 비공개로 전환되면 `github`와 `githubVisibility`를 제거합니다. `links`·Downloads·본문 링크로 비공개 저장소 주소를 대신 노출하지 않습니다. 실제 제품 실행 링크는 저장소 공개 여부와 별개로 유지합니다.
+
+웹사이트는 콘텐츠에 명시된 공개 여부로 버튼을 표시하며 방문할 때마다 GitHub API를 조회하지 않습니다. 콘텐츠를 발행·수정할 때 저장소의 공개 상태도 확인합니다.
 
 ### 미디어 (`features[].media`)
 
