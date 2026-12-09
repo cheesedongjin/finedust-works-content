@@ -25,8 +25,8 @@
     "Node.js"
   ],
   "cover": {
-    "src": "media/editor-overview.webp",
-    "alt": "최신 FdPT 편집기에서 연 FineDust Works 회사 소개 예시와 슬라이드 속성 패널"
+    "src": "media/fdpt-cover.svg",
+    "alt": "파란 블록 두 개와 청록색 입자 하나로 구성한 FdPT 미니멀 로고"
   },
   "links": [
     {

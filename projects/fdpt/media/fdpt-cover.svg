@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">FdPT — FineDust Presentation Tool</title>
+  <desc id="desc">Minimal blue geometric logo with a single cyan particle beside the FdPT wordmark on white.</desc>
+  <path fill="#fff" d="M0 0h1600v900H0z"/>
+  <g transform="translate(300 300) scale(2)">
+    <path fill="#2024cc" d="M16 20h80v36H16zM16 64h38v60H16z"/>
+    <path fill="#00b4ef" d="M104 0h24v24h-24z"/>
+  </g>
+  <text x="620" y="510" fill="#10151c" font-family="Arial, Helvetica, sans-serif" font-size="208" font-weight="800" letter-spacing="-12">FdPT</text>
+  <text x="626" y="580" fill="#616b79" font-family="Arial, Helvetica, sans-serif" font-size="30" letter-spacing="1">FineDust Presentation Tool</text>
+</svg>
