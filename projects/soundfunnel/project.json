@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "id": "soundfunnel",
+  "name": "SoundFunnel",
+  "fullName": "SoundFunnel",
+  "category": "software",
+  "status": "prototype",
+  "version": "0.7.0",
+  "updated": "2026-12-10",
+  "tagline": "PC 소리와 휴대폰 음악을 하나의 이어폰으로",
+  "summary": "Windows PC의 소리를 같은 LAN의 Android 휴대폰으로 전송합니다. 에어팟을 휴대폰에 연결한 채 휴대폰 음악과 PC 소리를 함께 듣고, PC 소리의 음량만 따로 조절합니다.",
+  "tags": [
+    "Windows",
+    "Android",
+    "Audio",
+    "LAN"
+  ],
+  "stack": [
+    "C#",
+    ".NET 10",
+    "WinForms",
+    "NAudio",
+    "Java",
+    "AudioTrack"
+  ],
+  "github": "https://github.com/FineDust-Works/SoundFunnel",
+  "links": [],
+  "overview": {
+    "concept": "SoundFunnel은 Windows 송신기와 Android 수신기로 구성합니다. PC 앱의 재생 소리를 캡처해 휴대폰으로 보내고, 휴대폰의 오디오 출력에서 음악 앱과 함께 재생합니다.",
+    "motivation": "이어폰을 PC와 휴대폰 사이에서 전환하는 대신 휴대폰에 연결한 상태로 두 기기의 소리를 듣는 흐름을 목표로 합니다.",
+    "highlights": [
+      "QR 코드로 PC 등록과 즉시 연결",
+      "PC 소리만 조절하는 음량과 음소거",
+      "같은 LAN에서 PC IP 변경 시 자동 검색",
+      "Windows 로그인 자동 시작과 Android 백그라운드 수신"
+    ]
+  },
+  "features": [
+    {
+      "title": "PC 소리와 휴대폰 음악 동시 재생",
+      "summary": "PC 소리를 휴대폰에서 재생하며 PC 음량과 음소거를 별도로 제공합니다.",
+      "how": "Windows 프로세스 루프백으로 캡처한 PCM을 TCP로 보내고 Android AudioTrack으로 재생합니다. 음악 앱의 오디오 포커스를 요청하지 않습니다.",
+      "useCase": "휴대폰 음악을 들으며 PC 영상과 알림을 함께 듣는 환경",
+      "edge": "수신 앱의 음량 조절은 PC 소리에만 적용합니다. 동시 재생 결과는 음악 앱과 기기 정책에 따라 달라질 수 있어 실기기에서 확인합니다."
+    },
+    {
+      "title": "QR 연결과 자동 PC 검색",
+      "summary": "PC 화면의 QR로 주소와 연결 코드를 등록하고 IP가 바뀌면 같은 LAN에서 PC를 검색합니다.",
+      "how": "저장한 주소 연결에 실패하면 UDP 45782로 검색하고 nonce와 연결 코드 기반 HMAC-SHA256으로 응답을 확인합니다. TCP 인증에 성공한 주소만 저장합니다.",
+      "useCase": "두 기기가 함께 다른 Wi-Fi로 이동하거나 DHCP로 PC 주소가 바뀐 상황",
+      "edge": "연결 코드를 검색 패킷에 직접 넣지 않습니다. 게스트 Wi-Fi나 브로드캐스트 차단 환경에서는 QR로 다시 등록합니다."
+    },
+    {
+      "title": "백그라운드 수신과 연결 복구",
+      "summary": "Windows 로그인 시 송신기를 시작하고 Android에서 백그라운드 수신과 재연결을 제공합니다.",
+      "how": "Windows는 트레이에서 동작하며 Android는 foreground service로 수신합니다. 네트워크 오류 시 최대 15초 간격으로 재연결하고 사용자가 연결을 해제하면 중지합니다.",
+      "useCase": "휴대폰 화면을 끄거나 다른 앱을 사용하는 동안 PC 소리를 듣는 환경",
+      "edge": "재부팅 복구는 Android 8~14에서 서비스 자동 시작을 시도하고 Android 15 이상에서는 알림을 눌러 연결합니다."
+    },
+    {
+      "title": "PC 스피커 자동 음소거",
+      "summary": "휴대폰이 PC 소리를 재생하는 동안 PC 출력 장치를 음소거하고 종료 시 이전 상태를 복원합니다.",
+      "how": "수신 앱이 매초 보고하는 재생 상태에 따라 음소거를 관리합니다. 출력 장치 음소거와 독립적인 프로세스 루프백으로 스트림을 유지합니다.",
+      "useCase": "이어폰과 PC 스피커에서 같은 소리가 동시에 나오는 상황 방지",
+      "edge": "원래 음소거 상태를 파일에 기록합니다. 강제 종료 직후 복원은 보장하지 않으며 다음 송신기 실행 때 복원을 시도합니다."
+    },
+    {
+      "title": "LAN 앱 업데이트",
+      "summary": "휴대폰에서 PC에 준비된 새 APK를 확인하고 다운로드해 설치합니다.",
+      "how": "파일 크기·SHA-256·패키지 ID·버전·설치 서명을 확인한 뒤 PackageInstaller로 설치를 요청합니다.",
+      "useCase": "같은 서명 키로 빌드한 새 시제품을 휴대폰에 적용하는 과정",
+      "edge": "다운그레이드와 다른 서명의 APK 설치를 차단합니다. 설치 확인 생략 여부는 Android 정책을 따릅니다."
+    }
+  ],
+  "architecture": {
+    "intro": "압축하지 않은 48 kHz·16-bit·stereo PCM을 같은 LAN에서 전송합니다. 오디오와 업데이트는 TCP 45781, 자동 검색은 UDP 45782를 사용합니다.",
+    "stack": [
+      {
+        "layer": "Windows",
+        "items": [
+          "C#",
+          ".NET 10",
+          "WinForms",
+          "NAudio",
+          "QRCoder"
+        ],
+        "why": "앱 소리 캡처, 송신, 트레이 제어와 QR 생성을 담당합니다."
+      },
+      {
+        "layer": "Android",
+        "items": [
+          "Java",
+          "AudioTrack",
+          "Foreground service",
+          "ZXing"
+        ],
+        "why": "PCM 재생, QR 스캔, 연결 복구와 APK 설치를 담당합니다."
+      },
+      {
+        "layer": "Network",
+        "items": [
+          "TCP",
+          "UDP",
+          "HMAC-SHA256"
+        ],
+        "why": "PCM과 업데이트를 TCP로 전달하고 변경된 PC 주소를 UDP로 검색합니다."
+      }
+    ],
+    "flow": [
+      {
+        "title": "캡처",
+        "body": "Windows 앱들의 재생 스트림을 캡처합니다."
+      },
+      {
+        "title": "전송",
+        "body": "최대 5ms 분량의 PCM 패킷을 TCP로 전송합니다."
+      },
+      {
+        "title": "재생",
+        "body": "Android에서 PC 음량을 적용하고 AudioTrack으로 출력합니다."
+      },
+      {
+        "title": "출력",
+        "body": "휴대폰 출력 정책에 따라 연결된 Bluetooth 이어폰 등으로 재생합니다."
+      }
+    ],
+    "decisions": [
+      {
+        "title": "LAN 기반 PCM 전송",
+        "choice": "압축 코덱 없이 PCM을 TCP로 전송",
+        "alternatives": "압축 코덱과 인터넷 중계",
+        "reason": "현재 시제품은 같은 LAN의 직접 연결 범위로 구현합니다. PCM 전송량은 약 1.54 Mbps이며 TCP 재전송과 Bluetooth 버퍼 지연은 별도로 발생합니다."
+      }
+    ],
+    "algorithms": [
+      {
+        "title": "오래된 오디오 제거",
+        "body": "송신·수신 대기열을 각각 최대 20ms 분량으로 제한하고 각 대기열에서 40ms보다 오래 머문 소리를 버립니다. Android 출력 버퍼는 20ms를 요청하고 underrun 발생 시 최대 60ms까지 늘립니다. 기기 최소값은 별도로 적용합니다. 이 값은 실제 PC에서 이어폰까지의 지연 측정값과 구분합니다."
+      }
+    ]
+  },
+  "development": {
+    "intro": "기본 LAN 전송에서 시작해 업데이트, 백그라운드 실행, 연결 복구와 IP 자동 검색으로 기능을 확장합니다.",
+    "timeline": [
+      {
+        "phase": "0.2.0",
+        "title": "앱 업데이트",
+        "body": "PC가 제공하는 APK의 검증과 설치 흐름을 추가합니다."
+      },
+      {
+        "phase": "0.3.0–0.5.0",
+        "title": "일상 사용 흐름",
+        "body": "자동 시작, PC 음소거, QR 연결과 재부팅 후 복구를 추가합니다."
+      },
+      {
+        "phase": "0.6.0–0.7.0",
+        "title": "지연과 네트워크 변경 대응",
+        "body": "오디오 대기열을 줄이고 PC 주소 변경 시 자동 검색을 추가합니다."
+      }
+    ],
+    "challenges": [
+      {
+        "problem": "PC IP 변경 후 저장된 주소로 연결할 수 없습니다.",
+        "approach": "기존 연결 코드로 검색 응답을 확인하고 TCP 인증 성공 후 주소를 갱신합니다.",
+        "result": "동일 LAN에서 IP 변경을 복구하며 차단된 네트워크에서는 QR 재등록을 제공합니다."
+      }
+    ],
+    "abandoned": [],
+    "lessons": [
+      "앱 내부 버퍼 설정과 Bluetooth를 포함한 실제 지연을 구분해 안내합니다.",
+      "재부팅과 백그라운드 동작은 Android 버전 및 제조사 정책에 맞춰 처리합니다."
+    ]
+  },
+  "changelog": {
+    "releases": [
+      {
+        "version": "0.7.0",
+        "date": "2026-12-10",
+        "title": "PC 자동 검색",
+        "changes": [
+          {
+            "type": "added",
+            "text": "같은 LAN에서 PC IP 변경 시 자동 검색과 인증 후 주소 갱신"
+          },
+          {
+            "type": "added",
+            "text": "재연결 대기 중 지금 재시도 버튼"
+          }
+        ]
+      }
+    ],
+    "roadmap": []
+  },
+  "extras": [
+    {
+      "type": "notes",
+      "title": "Runtime & Limitations",
+      "sections": [
+        {
+          "heading": "실행 조건",
+          "body": "Windows 11 송신기와 Android 8 이상 휴대폰을 같은 LAN에 연결합니다. 현재 APK는 디버그 서명 시제품으로 제공합니다."
+        },
+        {
+          "heading": "네트워크와 지연",
+          "body": "인터넷 중계, NAT 통과, 전송 암호화와 A/V 동기 보정은 구현하지 않습니다. 신뢰하는 개인 LAN에서 사용하며 게임용 저지연은 보장하지 않습니다."
+        },
+        {
+          "heading": "실기기 확인",
+          "body": "음악 앱과 동시 재생, Bluetooth 지연, 통화·알람 및 제조사 절전 동작은 실제 기기에서 확인합니다. 이어폰이 해제되면 휴대폰 스피커로 소리가 나올 수 있습니다."
+        }
+      ]
+    }
+  ]
+}
