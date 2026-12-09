@@ -595,6 +595,63 @@
       "note": "넓은 화면에서 가장 잘 보입니다. 작업 내용은 이 브라우저에만 저장됩니다."
     },
     {
+      "type": "gallery",
+      "title": "Gallery",
+      "intro": "편집기와 발표자 화면을 모아 봅니다. 이미지를 선택하면 크게 볼 수 있습니다.",
+      "items": [
+        {
+          "src": "media/editor-overview.webp",
+          "alt": "최신 FdPT 편집기에서 연 FineDust Works 회사 소개 예시와 슬라이드 속성 패널",
+          "caption": "편집기 전체 화면 — 슬라이드 목록·캔버스·속성 패널을 함께 확인합니다."
+        },
+        {
+          "src": "media/feature-home.webp",
+          "alt": "목적별 시작 템플릿과 내 자료 목록이 있는 FdPT 홈",
+          "caption": "강의·워크숍·제품 데모·데이터 브리핑 템플릿에서 시작합니다."
+        },
+        {
+          "src": "media/feature-brand.webp",
+          "alt": "회사 소개 예시와 브랜드 타이포그래피 설정을 연 최신 FdPT 편집기",
+          "caption": "회사 소개 예시의 글꼴과 브랜드 텍스트 스타일을 편집합니다."
+        },
+        {
+          "src": "media/feature-motion.webp",
+          "alt": "여섯 제작 분야 카드와 요소별 애니메이션 표시가 있는 회사 소개 슬라이드",
+          "caption": "카드와 제목에 지정된 요소 모션을 편집기에서 확인합니다."
+        },
+        {
+          "src": "media/feature-chart.webp",
+          "alt": "예산 비교 막대 차트와 재료비·운영비 전환 버튼이 있는 슬라이드",
+          "caption": "버튼이 공유 변수를 바꾸면 차트의 표시 계열이 함께 바뀝니다."
+        },
+        {
+          "src": "media/feature-poll.webp",
+          "alt": "관심 부스를 묻는 선택형 투표 슬라이드",
+          "caption": "선택형 질문을 편집하는 화면입니다. 실제 휴대폰 응답 수신에는 라이브 세션 연결이 필요합니다."
+        },
+        {
+          "src": "media/feature-components.webp",
+          "alt": "같은 카드 컴포넌트 세 개가 나란히 놓인 프로그램 소개 슬라이드",
+          "caption": "세 장의 프로그램 카드는 하나의 마스터에서 나온 인스턴스입니다."
+        },
+        {
+          "src": "media/feature-3d.webp",
+          "alt": "회전 가능한 피라미드 3D 모델이 있는 슬라이드",
+          "caption": "자동 회전과 모델에 내장된 애니메이션 재생도 지원합니다."
+        },
+        {
+          "src": "media/feature-embed.webp",
+          "alt": "행사 동선 안내 웹 페이지가 임베드된 슬라이드",
+          "caption": "실제 웹 페이지를 슬라이드 안에서 그대로 조작합니다."
+        },
+        {
+          "src": "media/presenter.webp",
+          "alt": "현재 예산 차트와 다음 슬라이드, 노트, 타이머, 발표 운영 도구가 있는 최신 발표자 화면",
+          "caption": "현재·다음 슬라이드와 노트, 목표 시간, 발표 운영 도구를 함께 표시합니다."
+        }
+      ]
+    },
+    {
       "type": "notes",
       "title": "Runtime & Limitations",
       "sections": [
