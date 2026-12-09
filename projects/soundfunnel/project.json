@@ -220,5 +220,6 @@
   "cover": {
     "src": "media/cover.png",
     "alt": "SoundFunnel — 주황색 파형 깔때기 로고와 모든 소리를 한곳으로 모으는 메시지"
-  }
+  },
+  "githubVisibility": "public"
 }
