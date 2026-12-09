@@ -587,17 +587,8 @@
   },
   "extras": [
     {
-      "type": "playground",
-      "title": "Playground",
-      "intro": "자료 홈에서 템플릿이나 빈 발표로 시작합니다. 편집기의 파일 메뉴에서 메이커 페어와 회사 소개 등 완성 예시를 불러와 편집·발표·내보내기를 체험합니다.",
-      "src": "https://fdpt-editor.finedustworks.com/",
-      "aspect": "16 / 10",
-      "note": "넓은 화면에서 가장 잘 보입니다. 작업 내용은 이 브라우저에만 저장됩니다."
-    },
-    {
       "type": "gallery",
       "title": "Gallery",
-      "intro": "편집기와 발표자 화면을 모아 봅니다. 이미지를 선택하면 크게 볼 수 있습니다.",
       "items": [
         {
           "src": "media/editor-overview.webp",
@@ -650,6 +641,14 @@
           "caption": "현재·다음 슬라이드와 노트, 목표 시간, 발표 운영 도구를 함께 표시합니다."
         }
       ]
+    },
+    {
+      "type": "playground",
+      "title": "Playground",
+      "intro": "자료 홈에서 템플릿이나 빈 발표로 시작합니다. 편집기의 파일 메뉴에서 메이커 페어와 회사 소개 등 완성 예시를 불러와 편집·발표·내보내기를 체험합니다.",
+      "src": "https://fdpt-editor.finedustworks.com/",
+      "aspect": "16 / 10",
+      "note": "넓은 화면에서 가장 잘 보입니다. 작업 내용은 이 브라우저에만 저장됩니다."
     },
     {
       "type": "notes",
