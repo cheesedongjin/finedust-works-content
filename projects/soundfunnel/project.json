@@ -224,6 +224,27 @@
           "body": "이어폰 연결이 해제되면 휴대폰 스피커로 소리가 나올 수 있습니다."
         }
       ]
+    },
+    {
+      "type": "gallery",
+      "title": "Gallery",
+      "items": [
+        {
+          "src": "media/sender.png",
+          "alt": "SoundFunnel Windows 송신기의 전송 상태 및 QR 연결 화면",
+          "caption": "Windows 송신기 · 실제 UI 코드에 예시 주소와 연결 코드를 적용한 화면입니다. QR은 실제 PC 연결 정보가 아닙니다."
+        },
+        {
+          "src": "media/receiver-main.png",
+          "alt": "SoundFunnel Android 수신기의 QR 연결 및 PC 음량 화면",
+          "caption": "Android 수신기 0.7.2 · 에뮬레이터에서 캡처한 연결 준비 및 PC 음량 화면입니다."
+        },
+        {
+          "src": "media/receiver-settings.png",
+          "alt": "SoundFunnel Android 수신기의 음량, 백그라운드 및 업데이트 설정",
+          "caption": "Android 수신기 0.7.2 · 에뮬레이터에서 캡처한 백그라운드 실행, 재부팅 복구 및 업데이트 화면입니다."
+        }
+      ]
     }
   ],
   "cover": {
