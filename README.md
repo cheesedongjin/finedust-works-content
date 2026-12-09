@@ -32,7 +32,7 @@ http://localhost:8417/projects/?id=fdpt&content=local
 |---|---|---|
 | `id` | ✓ | 폴더 이름과 같게 |
 | `name` | ✓ | 짧은 이름 (`FdPT`) |
-| `fullName` |  | 긴 이름 (`FineDust Presentation Tool`) |
+| `fullName` |  | 선택 사항. 긴 이름 (`FineDust Presentation Tool`)이 없으면 필드를 생략하거나 빈 문자열(`""`)로 두세요. `name`과 같으면 화면에 표시하지 않습니다. |
 | `category` | ✓ | `robotics` · `devices` · `tools` · `agents` · `software` · `games` 중 하나 |
 | `status` | ✓ | `idea` · `prototype` · `in-progress` · `beta` · `live` · `paused` · `archived` |
 | `version`, `updated` |  | `0.1.0`, `YYYY-MM-DD` |
@@ -50,6 +50,8 @@ http://localhost:8417/projects/?id=fdpt&content=local
 | `extras` |  | 추가 탭. 아래 참고 |
 
 비어 있는 항목은 화면에서 자동으로 숨겨집니다. 다섯 개 기본 탭(Overview · Features · Architecture · Development · Changelog)은 항상 같은 순서로 나옵니다.
+
+`fullName`은 `name`을 풀어 쓴 이름이 있을 때만 입력합니다. 이름과 긴 이름의 앞뒤 공백을 제외한 값이 같거나, 긴 이름이 공백뿐이면 긴 이름 줄을 숨깁니다. 예를 들어 `name`과 `fullName`에 모두 `SoundFunnel`을 넣어도 화면에는 이름이 한 번만 표시됩니다.
 
 ### 미디어 (`features[].media`)
 
