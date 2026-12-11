@@ -41,6 +41,7 @@ http://localhost:8417/projects/?id=fdpt&content=local
 | `tags`, `stack` |  | 문자열 배열 |
 | `cover` |  | `{ "src", "alt" }` 대표 이미지 |
 | `links` |  | `[{ "label", "url", "primary"? }]` — `primary`는 하나만 |
+| `wake` |  | 유휴 시 잠드는 서버(Render 무료 인스턴스 등)의 `https://` 주소. 이 프로젝트가 표시되는 페이지를 열면 미리 요청을 한 번 보내 서버를 깨웁니다 |
 | `github` |  | 공개 GitHub 저장소 URL. 비공개이거나 공개 여부를 확인할 수 없으면 생략 |
 | `githubVisibility` |  | 공개 확인 시에만 `"public"`. `github` URL과 함께 있을 때 GitHub 버튼 표시. 생략·`"private"` 등 다른 값이면 숨김 |
 | `overview` |  | `concept`, `motivation`, `highlights[]` |
