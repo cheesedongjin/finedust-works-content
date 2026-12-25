@@ -20,8 +20,8 @@
     "GitHub Actions"
   ],
   "cover": {
-    "src": "media/cover.webp",
-    "alt": "하늘색 바탕에 노란색 이탈리아 지도 모양과 나라 열다섯 고개 제목을 나란히 놓은 대표 이미지"
+    "src": "media/country-game-logo.svg",
+    "alt": "다섯 가지 색의 고개가 겹친 둥근 지구 정상에 빨간 깃발이 꽂힌 나라 열다섯 고개 로고"
   },
   "links": [
     {
