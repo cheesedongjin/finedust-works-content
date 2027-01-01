@@ -26,10 +26,13 @@
     "PySide6"
   ],
   "cover": {
-    "src": "media/pimpi-main.png",
-    "alt": "한쪽 눈을 감고 손을 들어 인사하는 주황색 PIMPI 캐릭터"
+    "src": "media/pimpi-cover.png",
+    "alt": "왼쪽은 검고 오른쪽은 흰 둥근 사각형 PIMPI 로고와 제품 이름"
   },
   "tile": {
+    "color": "#8b9096",
+    "mark": "media/pimpi-logo.svg",
+    "width": "46%",
     "peek": {
       "src": "media/paint-drawing.webp",
       "at": "50% 60%"
